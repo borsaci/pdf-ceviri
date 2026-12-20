@@ -1,0 +1,36 @@
+{
+  "name": "pdf-ceviri",
+  "version": "1.0.0",
+  "description": "PDF metni cikarma, OCR, Google Translate ile Turkceye cevirme ve PDF cikarma",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win",
+    "test": "node --test"
+  },
+  "build": {
+    "appId": "com.pdfceviri.app",
+    "productName": "PDF Ceviri",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "artifactName": "${productName}-Kurulum-${version}.${ext}"
+    }
+  },
+  "dependencies": {
+    "@fontsource/noto-sans": "^5.3.1",
+    "@napi-rs/canvas": "^0.1.82",
+    "@pdf-lib/fontkit": "^1.1.1",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^5.4.394",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12"
+  }
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF Ceviri</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <div>
+          <p class="eyebrow">PDF ISLEME</p>
+          <h1>PDF Ceviri</h1>
+        </div>
+        <div class="status" id="status">Hazir</div>
+      </header>
+
+      <section class="panel">
+        <div class="file-row">
+          <button id="selectButton" class="primary">PDF Sec</button>
+          <div class="file-name" id="fileName">Dosya secilmedi</div>
+        </div>
+
+        <div class="options">
+          <label>
+            Kaynak dil
+            <select id="sourceLanguage">
+              <option value="auto">Otomatik algila</option>
+              <option value="en">Ingilizce</option>
+              <option value="de">Almanca</option>
+              <option value="fr">Fransizca</option>
+              <option value="es">Ispanyolca</option>
+              <option value="it">Italyanca</option>
+              <option value="ar">Arapca</option>
+              <option value="ru">Rusca</option>
+            </select>
+          </label>
+          <label>
+            Taranmis PDF
+            <select id="ocrMode">
+              <option value="auto">Gerekirse otomatik OCR</option>
+              <option value="always">Her sayfada OCR uygula</option>
+            </select>
+          </label>
+          <label class="wide">
+            Google Translate sunucu adresi
+            <input id="googleEndpoint" value="https://translate.googleapis.com/translate_a/single" />
+          </label>
+        </div>
+
+        <button id="processButton" class="primary" disabled>Cevir ve PDF Olustur</button>
+      </section>
+
+      <section class="progress-panel">
+        <div class="progress-head">
+          <span id="progressText">Bekleniyor</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+      </section>
+
+      <section class="log" id="log" aria-live="polite"></section>
+    </main>
+    <script src="./renderer.js"></script>
+  </body>
+</html>
